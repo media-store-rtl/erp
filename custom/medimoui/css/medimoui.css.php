@@ -436,3 +436,224 @@ body.bodylogin .alogin {
         padding: 9px;
     }
 }
+
+
+/* -------------------------------------------------------------------------
+   MedimoUI visual design: preserve Dolibarr behavior and native navigation.
+   Visual-only styling for native Dolibarr markup.
+   ------------------------------------------------------------------------- */
+body:not(.bodylogin) {
+    direction: rtl;
+    text-align: right;
+    background: #f3f6fa;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+}
+body:not(.bodylogin) #id-container,
+body:not(.bodylogin) #mainbody {
+    max-width: 100%;
+}
+body:not(.bodylogin) .fiche,
+body:not(.bodylogin) .fichecenter,
+body:not(.bodylogin) .fichecenterbis {
+    color: #172b4d;
+}
+body:not(.bodylogin) .titre,
+body:not(.bodylogin) .titreinline {
+    font-weight: 750;
+    letter-spacing: -.15px;
+}
+
+/* Native vertical menu becomes a readable navigation rail. */
+#id-left, #id-right {
+    box-sizing: border-box;
+    padding: 12px 10px;
+}
+.menu_titre {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 42px;
+    margin: 14px 4px 5px;
+    padding: 7px 10px;
+    color: #8492a6;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .15px;
+}
+.menu_titre:first-of-type { margin-top: 4px; }
+.menu_titre a.vmenu, .menu_titre .vmenu {
+    color: #64748b;
+    font-weight: 800;
+}
+
+.menu_contenu {
+    margin: 2px 4px;
+    padding: 0;
+    border-radius: 8px;
+    transition: background .15s ease;
+}
+.menu_contenu a.vsmenu {
+    display: block;
+    padding: 8px 12px;
+    color: #52657b;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.65;
+    text-decoration: none;
+}
+.menu_contenu a.vsmenu:hover,
+.menu_contenu a.vsmenu:focus {
+    color: #125d76;
+    background: #edf5f8;
+}
+.menu_contenu a.vsmenu[class*="here"],
+.menu_contenu a.vsmenu.selected {
+    color: #115c74;
+    background: #e6f2f5;
+    font-weight: 800;
+    box-shadow: inset -3px 0 0 #16809a;
+}
+.menu_top, .menu_end { height: 4px; border: 0; background: transparent; }
+/* Home page hierarchy: native widgets remain user-configurable. */
+.titleforhome {
+    position: relative;
+    margin: 4px 0 20px !important;
+    padding: 20px 22px !important;
+    color: #17324d !important;
+    background: linear-gradient(110deg, #fff 0%, #f5fafb 100%) !important;
+    border: 1px solid #e2eaf0 !important;
+    border-right: 4px solid #16809a !important;
+    border-radius: 13px !important;
+    box-shadow: 0 3px 14px rgba(20,42,70,.045) !important;
+}
+.titleforhome h1, .titleforhome .titre {
+    margin: 0 !important;
+    color: #17324d !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+.opened-dash-board-wrap {
+    direction: rtl;
+    margin: 0 0 20px;
+}
+.opened-dash-board-wrap .box-flex-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    align-items: stretch;
+    gap: 13px;
+}
+.opened-dash-board-wrap .box-flex-item,
+.opened-dash-board-wrap .box-flex-item-with-margin {
+    width: auto !important;
+    min-width: 0;
+    height: 100%;
+    margin: 0 !important;
+}
+.opened-dash-board-wrap .info-box {
+    min-height: 116px;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #e2eaf0 !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 3px 12px rgba(20,42,70,.045) !important;
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+.opened-dash-board-wrap .info-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(20,42,70,.09) !important;
+}
+.opened-dash-board-wrap .info-box-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 58px;
+    color: #16809a !important;
+    background: #edf6f8 !important;
+    border: 0 !important;
+}
+.opened-dash-board-wrap .info-box-content {
+    min-width: 0;
+    padding: 14px 15px;
+    text-align: right;
+}
+.opened-dash-board-wrap .info-box-title {
+    margin: 0 0 9px;
+    color: #263d55 !important;
+    font-size: 13px;
+    font-weight: 800;
+}
+.opened-dash-board-wrap .info-box-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 7px;
+    border-top: 1px solid #edf1f5;
+}
+.opened-dash-board-wrap .info-box-line-text { color: #8291a3 !important; }
+.opened-dash-board-wrap .info-box-text-a { color: #176b87 !important; }
+
+/* Record lists and data-entry pages. */
+.div-table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e3eaf1;
+    border-radius: 10px;
+    background: #fff;
+}
+table.liste {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+table.liste thead th, table.liste tr.liste_titre td {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 11px 10px;
+    color: #52657b;
+    background: #f5f8fb;
+    font-size: 11px;
+    font-weight: 800;
+}
+table.liste tbody td {
+    padding: 10px;
+    color: #43566c;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 12px;
+    vertical-align: middle;
+}
+table.liste tbody tr:last-child td { border-bottom: 0; }
+table.liste tbody tr:hover td { background: #f7fbfd; }
+table.border, table.noborder { border-color: #e3eaf1; }
+table.border td, table.noborder td { padding-top: 7px; padding-bottom: 7px; }
+td.titlefield, td.tdtop, td.titlefieldcreate { color: #52657b; font-weight: 700; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select, textarea {
+    max-width: 100%;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #176b87; }
+label { color: #52657b; }
+.select2-container { max-width: 100%; }
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px;
+    color: #263b53;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
+.pagination a, .pagination span { border-radius: 6px; }
+
+/* Responsive: menu and cards stay usable on narrow screens. */
+@media (max-width: 900px) {
+    .opened-dash-board-wrap .box-flex-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .opened-dash-board-wrap .box-flex-container { grid-template-columns: 1fr; }
+    .titleforhome { padding: 15px !important; }
+    table.liste thead th, table.liste tbody td { padding: 8px 7px; }
+}
