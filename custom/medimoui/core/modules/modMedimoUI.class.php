@@ -30,10 +30,10 @@ class modMedimoUI extends DolibarrModules
         $this->family = 'other';
         $this->module_position = 500;
         $this->name = 'MedimoUI';
-        $this->description = 'Independent visual improvements for the Medimo Dolibarr interface';
-        $this->descriptionlong = 'Loads a separate CSS file to improve spacing, typography, forms, buttons, tables and dashboard panels. No core files or business logic are modified.';
+        $this->description = 'A cleaner, faster and more accessible Medimo ERP workspace';
+        $this->descriptionlong = 'Loads an upgrade-safe RTL workspace design with searchable navigation, a keyboard-driven quick launcher, collapsible menu groups, clearer dashboard cards, tables and forms. No core files or business logic are modified.';
         $this->editor_name = 'Media Store RTL';
-        $this->version = '1.1.0';
+        $this->version = '1.2.0';
         $this->const_name = 'MAIN_MODULE_MEDIMOUI';
         $this->picto = 'fa-palette';
 
