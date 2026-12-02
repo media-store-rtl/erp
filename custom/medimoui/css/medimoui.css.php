@@ -439,13 +439,14 @@ body.bodylogin .alogin {
 
 
 /* -------------------------------------------------------------------------
-   MedimoUI workspace: usable navigation, clear hierarchy and RTL ergonomics.
-   These enhancements skin native Dolibarr markup; no business workflow changes.
+   MedimoUI visual design: preserve Dolibarr behavior and native navigation.
+   Visual-only styling for native Dolibarr markup.
    ------------------------------------------------------------------------- */
 body:not(.bodylogin) {
     direction: rtl;
     text-align: right;
     background: #f3f6fa;
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
 }
 body:not(.bodylogin) #id-container,
 body:not(.bodylogin) #mainbody {
@@ -489,25 +490,7 @@ body:not(.bodylogin) .titreinline {
     color: #64748b;
     font-weight: 800;
 }
-.menu_titre .mm-menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 25px;
-    width: 25px;
-    height: 25px;
-    padding: 0;
-    color: #718096;
-    background: transparent;
-    border: 0;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
-}
-.menu_titre .mm-menu-toggle:hover { color: #176b87; background: #eaf4f7; }
-.menu_titre.mm-menu-collapsed .mm-menu-toggle span { transform: rotate(90deg); }
-.menu_titre .mm-menu-toggle span { display: inline-block; transition: transform .16s ease; }
+
 .menu_contenu {
     margin: 2px 4px;
     padding: 0;
@@ -536,148 +519,6 @@ body:not(.bodylogin) .titreinline {
     box-shadow: inset -3px 0 0 #16809a;
 }
 .menu_top, .menu_end { height: 4px; border: 0; background: transparent; }
-.mm-menu-filter-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 2px 3px 12px;
-    padding: 0 11px;
-    color: #8492a6;
-    background: #f7f9fc;
-    border: 1px solid #e3eaf1;
-    border-radius: 9px;
-}
-.mm-menu-filter-wrap input {
-    width: 100%;
-    min-width: 0;
-    height: 38px;
-    min-height: 38px;
-    padding: 0;
-    color: #263b53;
-    background: transparent;
-    border: 0;
-    outline: 0;
-    box-shadow: none;
-    font-size: 12px;
-}
-.mm-menu-filter-wrap input:focus { box-shadow: none; }
-
-/* Fast navigation is always reachable and supports Ctrl/Cmd + K. */
-.mm-command-trigger {
-    position: fixed;
-    top: 82px;
-    right: 22px;
-    z-index: 1000;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 38px;
-    padding: 0 12px;
-    color: #52657b;
-    background: rgba(255,255,255,.96);
-    border: 1px solid #dfe7ef;
-    border-radius: 10px;
-    box-shadow: 0 4px 16px rgba(20,42,70,.08);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-}
-.mm-command-trigger:hover { color: #125d76; border-color: #b8d5df; background: #fff; }
-.mm-command-icon { color: #16809a; font-size: 21px; line-height: 1; }
-.mm-command-trigger kbd {
-    padding: 2px 5px;
-    color: #8391a3;
-    background: #f2f5f8;
-    border: 1px solid #e4eaf0;
-    border-radius: 5px;
-    font: 10px Tahoma, sans-serif;
-    direction: ltr;
-}
-.mm-command-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 10020;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: min(14vh, 110px) 18px 24px;
-    background: rgba(15, 29, 46, .42);
-    backdrop-filter: blur(4px);
-}
-.mm-command-overlay[hidden] { display: none !important; }
-.mm-command-dialog {
-    width: min(100%, 560px);
-    max-height: min(72vh, 620px);
-    overflow: hidden;
-    color: #172b4d;
-    background: #fff;
-    border: 1px solid rgba(220,230,239,.95);
-    border-radius: 16px;
-    box-shadow: 0 24px 80px rgba(12,31,53,.24);
-}
-.mm-command-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 18px 10px;
-    color: #53677d;
-    font-size: 12px;
-    font-weight: 800;
-}
-.mm-command-close {
-    width: 30px;
-    min-height: 30px;
-    color: #718096;
-    background: #f4f7fa;
-    border: 0;
-    border-radius: 8px;
-    font-size: 20px;
-    cursor: pointer;
-}
-.mm-command-input {
-    display: block;
-    box-sizing: border-box;
-    width: calc(100% - 28px);
-    height: 48px;
-    margin: 0 14px;
-    padding: 0 14px;
-    border: 1px solid #cbd9e5 !important;
-    border-radius: 10px !important;
-    font-size: 14px !important;
-}
-.mm-command-hint {
-    padding: 9px 18px 5px;
-    color: #91a0b1;
-    font-size: 10px;
-}
-.mm-command-results {
-    max-height: 48vh;
-    overflow-y: auto;
-    padding: 5px 10px 12px;
-}
-.mm-command-result {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 2px 0;
-    padding: 11px 12px;
-    color: #42566d;
-    border-radius: 9px;
-    font-size: 12px;
-    text-decoration: none;
-}
-.mm-command-result:hover, .mm-command-result.is-active {
-    color: #125d76;
-    background: #edf5f8;
-}
-.mm-command-result-icon { color: #9aabba; }
-.mm-command-empty { padding: 22px 12px; color: #8492a6; text-align: center; font-size: 12px; }
-
 /* Home page hierarchy: native widgets remain user-configurable. */
 .titleforhome {
     position: relative;
@@ -696,12 +537,7 @@ body:not(.bodylogin) .titreinline {
     font-size: 19px !important;
     font-weight: 800 !important;
 }
-.mm-home-caption {
-    margin-top: 5px;
-    color: #7a8b9e;
-    font-size: 11px;
-    font-weight: 400;
-}
+
 .opened-dash-board-wrap {
     direction: rtl;
     margin: 0 0 20px;
@@ -814,13 +650,10 @@ label { color: #52657b; }
 
 /* Responsive: menu and cards stay usable on narrow screens. */
 @media (max-width: 900px) {
-    .mm-command-trigger { top: auto; right: 14px; bottom: 16px; }
     .opened-dash-board-wrap .box-flex-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
     .opened-dash-board-wrap .box-flex-container { grid-template-columns: 1fr; }
     .titleforhome { padding: 15px !important; }
-    .mm-command-trigger { bottom: 12px; right: 12px; }
-    .mm-command-trigger kbd { display: none; }
     table.liste thead th, table.liste tbody td { padding: 8px 7px; }
 }
