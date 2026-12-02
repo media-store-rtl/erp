@@ -33,7 +33,7 @@ class modMedimoUI extends DolibarrModules
         $this->description = 'Independent visual improvements for the Medimo Dolibarr interface';
         $this->descriptionlong = 'Loads a separate CSS file to improve spacing, typography, forms, buttons, tables and dashboard panels. No core files or business logic are modified.';
         $this->editor_name = 'Media Store RTL';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->const_name = 'MAIN_MODULE_MEDIMOUI';
         $this->picto = 'fa-palette';
 
