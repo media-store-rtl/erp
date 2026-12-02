@@ -86,6 +86,22 @@ jobs:
       - name: Validate login template and embedded CSS
         run: python scripts/ci/check_login_template.py
 
+      - name: Validate MedimoUI JavaScript syntax
+        run: node --check custom/medimoui/js/medimoui.js
+
+      - name: Validate MedimoUI stylesheet syntax
+        run: |
+          python - <<'PY'
+          import pathlib, re, tinycss2
+          path = pathlib.Path("custom/medimoui/css/medimoui.css.php")
+          css = re.sub(r"^<\\?php.*?\\?>\\s*", "", path.read_text(), count=1, flags=re.S)
+          rules = tinycss2.parse_stylesheet(css, skip_comments=True, skip_whitespace=True)
+          errors = [rule for rule in rules if rule.type == "error"]
+          if errors:
+              raise SystemExit("\\n".join(error.message for error in errors))
+          print(f"Validated {len(rules)} CSS rules in {path}")
+          PY
+
   login-browser-smoke:
     name: Login browser smoke
     if: ${{ vars.ERP_PREVIEW_URL != '' }}
