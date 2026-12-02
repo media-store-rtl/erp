@@ -47,7 +47,7 @@ class modMedimoUI extends DolibarrModules
         $this->depends = array();
         $this->requiredby = array();
         $this->conflictwith = array();
-        $this->phpmin = array(7, 4);
+        $this->phpmin = array(7, 2);
         $this->need_dolibarr_version = array(24, 0);
 
         $this->rights = array();
