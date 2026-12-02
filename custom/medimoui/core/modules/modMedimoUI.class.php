@@ -38,7 +38,7 @@ class modMedimoUI extends DolibarrModules
         $this->picto = 'fa-palette';
 
         $this->module_parts = array(
-            'css' => array('/medimoui/css/medimoui.css.php')
+            'css' => '/medimoui/css/medimoui.css.php'
         );
 
         $this->dirs = array();
