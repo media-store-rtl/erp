@@ -64,7 +64,6 @@ div.tabBar {
 }
 
 div.titre,
-div.titre inline-block,
 h1, h2, h3 {
     color: var(--medimo-ink);
 }
