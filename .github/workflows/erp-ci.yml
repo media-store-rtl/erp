@@ -94,11 +94,11 @@ jobs:
           python - <<'PY'
           import pathlib, re, tinycss2
           path = pathlib.Path("custom/medimoui/css/medimoui.css.php")
-          css = re.sub(r"^<\\?php.*?\\?>\\s*", "", path.read_text(), count=1, flags=re.S)
+          css = re.sub(r"^<\?php.*?\?>\s*", "", path.read_text(), count=1, flags=re.S)
           rules = tinycss2.parse_stylesheet(css, skip_comments=True, skip_whitespace=True)
           errors = [rule for rule in rules if rule.type == "error"]
           if errors:
-              raise SystemExit("\\n".join(error.message for error in errors))
+              raise SystemExit("\n".join(error.message for error in errors))
           print(f"Validated {len(rules)} CSS rules in {path}")
           PY
 
