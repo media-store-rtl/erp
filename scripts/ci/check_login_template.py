@@ -7,6 +7,7 @@ import sys
 import tinycss2
 
 TEMPLATE = Path("core/tpl/login.tpl.php")
+MODULE_CSS = Path("custom/medimoui/css/medimoui.css.php")
 
 
 def fail(message: str) -> None:
@@ -81,6 +82,23 @@ def main() -> None:
             css, skip_whitespace=True, skip_comments=True
         )
         parse_css_rules(rules, f"login.tpl.php style block {index}")
+
+    if not MODULE_CSS.is_file():
+        fail(f"Missing MedimoUI stylesheet: {MODULE_CSS}")
+    module_source = MODULE_CSS.read_text(encoding="utf-8")
+    if "Vazirmatn" not in module_source or "body.bodylogin" not in module_source:
+        fail("MedimoUI stylesheet must contain the shared font and scoped login styles")
+    if "Medimo ERP login refresh" in source or "Vazirmatn" in source:
+        fail("Medimo-specific presentation must not remain in the Dolibarr core login template")
+    # Strip the PHP response header and parse the stylesheet itself, not just inline template CSS.
+    if "?>" not in module_source:
+        fail("MedimoUI stylesheet is missing its PHP/CSS boundary")
+    module_css = module_source.split("?>", 1)[1]
+    module_rules = tinycss2.parse_stylesheet(
+        module_css, skip_whitespace=True, skip_comments=True
+    )
+    parse_css_rules(module_rules, "custom/medimoui/css/medimoui.css.php")
+    print("PASS: MedimoUI module stylesheet exists, contains scoped login styles and parses as CSS.")
 
     print("PASS: login POST form, CSRF/action fields and username/password fields are present.")
     if is_medimo_redesign:
