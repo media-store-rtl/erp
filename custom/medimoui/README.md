@@ -6,9 +6,7 @@ MedimoUI is an independently deployable presentation layer for the Medimo Doliba
 
 - All MedimoUI styling is stored under `custom/medimoui`.
 - Do not edit Dolibarr core templates or theme files for visual changes.
-- The module loads its stylesheet and JavaScript through Dolibarr's module asset mechanism.
-- The workspace adds a keyboard-accessible quick launcher (Ctrl/Cmd + K), navigation filtering, collapsible native menu groups, RTL dashboard hierarchy, and more readable list/form styling.
-- Navigation enhancements only expose links already rendered for the signed-in user; they do not bypass Dolibarr permissions.
+- The module loads its stylesheet through Dolibarr's module CSS mechanism.
 - Login-page styling is scoped to `body.bodylogin`; it does not replace the login form or alter authentication logic.
 - The original Dolibarr login template, CSRF field, POST action, and icon markup remain upstream-owned.
 - No SQL, schema changes, accounting, inventory, invoice, permission, or authentication logic is added.
@@ -37,7 +35,7 @@ Dolibarr may change markup and CSS classes between releases. The module avoids c
 ## Compatibility and rollback
 
 - Minimum declared Dolibarr version: 24.0.
-- Current module release: 1.2.0.
+- Current module release: 1.1.0.
 - Rollback: deactivate MedimoUI. No database or business-data cleanup is required.
 
 ## Important limitation
