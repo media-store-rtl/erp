@@ -5,8 +5,7 @@
 header('Content-Type: text/css; charset=UTF-8');
 ?>
 
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-
+/* Local system fonts only; no external font service dependency. */
 /* MedimoUI — clean light interface for Dolibarr 24.
  * Presentation only. No DOM, routing, authentication or business logic changes.
  * Keep selectors restrained so native Dolibarr components remain functional.
@@ -30,7 +29,7 @@ html, body {
     min-height: 100%;
     color: var(--mm-ink);
     background: var(--mm-page);
-    font-family: "Vazirmatn", Tahoma, "Segoe UI", Arial, sans-serif;
+    font-family: Tahoma, "Vazirmatn", "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -364,24 +363,6 @@ body.bodylogin .login_table_title {
     font-size: 22px;
     font-weight: 800;
 }
-body.bodylogin .login_table_title::before {
-    display: block;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 12px;
-    color: #fff;
-    background: var(--mm-primary);
-    border-radius: 14px;
-    font-size: 24px;
-    line-height: 52px;
-}
-body.bodylogin .login_table_title::after {
-    display: block;
-    margin-top: 5px;
-    color: var(--mm-muted);
-    font-size: 13px;
-    font-weight: 400;
-}
 body.bodylogin .tdinputlogin {
     display: flex;
     align-items: center;
@@ -412,7 +393,7 @@ body.bodylogin .butActionLogin {
     background: var(--mm-primary);
     border: 1px solid var(--mm-primary);
     border-radius: 9px;
-    font: 700 15px "Vazirmatn", Tahoma, sans-serif;
+    font: 700 15px Tahoma, "Vazirmatn", sans-serif;
     box-shadow: none;
 }
 body.bodylogin .butActionLogin:hover {
