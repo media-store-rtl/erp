@@ -203,7 +203,7 @@ html, body {
 
 body {
     background: var(--medimo-page);
-    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -377,5 +377,107 @@ div.box {
     select,
     textarea {
         max-width: 100%;
+    }
+}
+
+
+/* Dashboard polish: style Dolibarr's existing workboard markup only. */
+.opened-dash-board-wrap {
+    margin: 4px 0 18px;
+}
+
+.opened-dash-board-wrap .box-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.opened-dash-board-wrap .box-flex-item:not(.filler) {
+    flex: 1 1 250px;
+    min-width: 220px;
+    max-width: 100%;
+}
+
+.opened-dash-board-wrap .box-flex-item-with-margin {
+    height: calc(100% - 12px);
+    margin: 0 6px 12px;
+}
+
+.opened-dash-board-wrap .info-box {
+    min-height: 124px;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--medimo-border);
+    border-radius: 12px;
+    background: var(--medimo-surface);
+    box-shadow: var(--medimo-shadow);
+}
+
+.opened-dash-board-wrap .info-box-icon {
+    border-radius: 0;
+}
+
+.opened-dash-board-wrap .info-box-content {
+    min-width: 0;
+    padding: 14px 15px;
+}
+
+.opened-dash-board-wrap .info-box-title {
+    margin-bottom: 9px;
+    color: var(--medimo-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.opened-dash-board-wrap .info-box-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.opened-dash-board-wrap .info-box-line-text {
+    min-width: 0;
+    color: var(--medimo-muted);
+}
+
+.opened-dash-board-wrap .info-box-text-a {
+    color: var(--medimo-ink);
+    text-decoration: none;
+}
+
+.opened-dash-board-wrap .info-box-text-a:hover {
+    color: var(--medimo-primary);
+}
+
+.opened-dash-board-wrap .badge {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+#boxhalfleft > .box,
+#boxhalfright > .box {
+    border: 1px solid var(--medimo-border);
+    border-radius: 12px;
+    background: var(--medimo-surface);
+    box-shadow: var(--medimo-shadow);
+}
+
+@media (max-width: 768px) {
+    .opened-dash-board-wrap .box-flex-item:not(.filler) {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .opened-dash-board-wrap .box-flex-item-with-margin {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .opened-dash-board-wrap .info-box {
+        min-height: 0;
     }
 }
