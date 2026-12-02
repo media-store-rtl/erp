@@ -782,3 +782,195 @@ body.bodylogin .login_main_message { color: #8ba1b5; }
     div.tabBar { padding: 10px; }
     .div-table-responsive { max-width: 100%; }
 }
+
+/* -------------------------------------------------------------------------
+ * Medimo home dashboard — first-page layout refinement.
+ * Targets Dolibarr's existing index.php markup; no template or data changes.
+ * ------------------------------------------------------------------------- */
+body:not(.bodylogin) .fichecenter,
+body:not(.bodylogin) .fichecenterbis {
+    direction: rtl;
+    text-align: right;
+}
+body:not(.bodylogin) .titleforhome,
+body:not(.bodylogin) div.titre.titleforhome {
+    margin: 0 0 18px;
+    padding: 18px 22px;
+    color: var(--medimo-ink) !important;
+    background: linear-gradient(110deg, #0d263b 0%, #102f45 62%, #123b4b 100%);
+    border: 1px solid var(--medimo-border);
+    border-right: 4px solid var(--medimo-primary);
+    border-radius: 14px;
+    box-shadow: var(--medimo-shadow);
+}
+body:not(.bodylogin) .titleforhome h1,
+body:not(.bodylogin) .titleforhome .titre {
+    margin: 0;
+    color: var(--medimo-ink) !important;
+    font-size: 19px;
+    font-weight: 800;
+}
+.opened-dash-board-wrap {
+    margin: 0 0 22px;
+    direction: rtl;
+}
+.opened-dash-board-wrap .box-flex-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    align-items: stretch;
+    gap: 14px;
+}
+.opened-dash-board-wrap .box-flex-item,
+.opened-dash-board-wrap .box-flex-item-with-margin {
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    margin: 0;
+}
+.opened-dash-board-wrap .info-box {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 132px;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--medimo-border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #0c2032, #0a1b2b);
+    box-shadow: 0 8px 24px rgba(0,0,0,.16);
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.opened-dash-board-wrap .info-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(110,231,208,.48);
+    box-shadow: 0 14px 30px rgba(0,0,0,.22);
+}
+.opened-dash-board-wrap .info-box-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 62px;
+    min-width: 62px;
+    color: var(--medimo-primary);
+    background: #102b40 !important;
+    border: 0;
+    border-left: 1px solid var(--medimo-border);
+}
+.opened-dash-board-wrap .info-box-icon i {
+    font-size: 22px;
+}
+.opened-dash-board-wrap .info-box-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 14px 16px;
+    text-align: right;
+}
+.opened-dash-board-wrap .info-box-title {
+    margin: 0 0 10px;
+    color: #eaf4fb !important;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+.opened-dash-board-wrap .info-box-lines {
+    display: grid;
+    gap: 7px;
+}
+.opened-dash-board-wrap .info-box-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    padding-top: 7px;
+    border-top: 1px solid rgba(139,161,181,.14);
+}
+.opened-dash-board-wrap .info-box-line > a:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.opened-dash-board-wrap .info-box-line-text {
+    margin: 0 !important;
+    color: var(--medimo-muted) !important;
+    white-space: normal;
+    line-height: 1.7;
+}
+.opened-dash-board-wrap .info-box-line > div,
+.opened-dash-board-wrap .info-box-line > div a {
+    flex: 0 0 auto;
+    color: var(--medimo-ink);
+    font-weight: 800;
+}
+.opened-dash-board-wrap .info-box-createlink {
+    color: var(--medimo-primary) !important;
+}
+.opened-dash-board-wrap .info-box-weather {
+    background: linear-gradient(145deg, #102d3a, #0a1b2b);
+}
+.opened-dash-board-wrap .info-box-weather .info-box-number {
+    color: var(--medimo-primary);
+    font-size: 24px;
+    font-weight: 800;
+}
+.opened-dash-board-wrap .badge-info {
+    color: #071522 !important;
+    background: var(--medimo-primary) !important;
+}
+.opened-dash-board-wrap .badge-warning {
+    color: #2a1b04 !important;
+    background: #f5c66b !important;
+}
+#boxhalfleft > .box,
+#boxhalfright > .box,
+#boxhalfleft .box,
+#boxhalfright .box {
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 16px;
+    color: var(--medimo-ink);
+    background: var(--medimo-surface);
+    border: 1px solid var(--medimo-border);
+    border-radius: 14px;
+    box-shadow: var(--medimo-shadow);
+}
+#boxhalfleft table,
+#boxhalfright table {
+    width: 100%;
+}
+#boxhalfleft tr.liste_titre,
+#boxhalfright tr.liste_titre {
+    background: #10283c !important;
+}
+.fichecenterbis .twocolumns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.fichecenterbis .firstcolumn,
+.fichecenterbis .secondcolumn {
+    float: none;
+    width: auto;
+    min-width: 0;
+}
+@media (max-width: 900px) {
+    .fichecenterbis .twocolumns {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .opened-dash-board-wrap .box-flex-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .opened-dash-board-wrap .info-box {
+        min-height: 112px;
+    }
+    #boxhalfleft > .box,
+    #boxhalfright > .box,
+    #boxhalfleft .box,
+    #boxhalfright .box {
+        padding: 11px;
+    }
+}
+
