@@ -657,3 +657,37 @@ label { color: #52657b; }
     .titleforhome { padding: 15px !important; }
     table.liste thead th, table.liste tbody td { padding: 8px 7px; }
 }
+
+/* Native overlays and pagination: light surfaces, no behavior changes. */
+.dropdown-menu,
+.ui-autocomplete,
+.select2-dropdown {
+    color: #263b53;
+    background: #fff;
+    border: 1px solid #e2eaf0;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(20, 42, 70, .10);
+}
+.dropdown-menu > li > a,
+.dropdown-menu .dropdown-item,
+.ui-menu .ui-menu-item-wrapper {
+    color: #52657b;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu .dropdown-item:hover,
+.ui-menu .ui-menu-item-wrapper.ui-state-active {
+    color: #115c74;
+    background: #edf5f8;
+}
+.pagination .active a,
+.pagination .active span,
+.pagination .current {
+    color: #fff;
+    background: #176b87;
+    border-color: #176b87;
+}
+.pagination a:hover {
+    color: #115c74;
+    background: #edf5f8;
+    border-color: #d7e6ec;
+}
