@@ -647,6 +647,7 @@ label { color: #52657b; }
 }
 .select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
 .pagination a, .pagination span { border-radius: 6px; }
+.pagination a, .pagination span { font-weight: 600; }
 
 /* Responsive: menu and cards stay usable on narrow screens. */
 @media (max-width: 900px) {
