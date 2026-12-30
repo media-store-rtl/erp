@@ -200,3 +200,17 @@ CSS فعلی رنگ‌های پایه آبی، سفید و فیروزه‌ای،
 - تست: بررسی نحوی PHP/CSS و تست مرورگر در این مرحله اجرا نشد.
 - Commit گزارش: در حال ثبت.
 - وضعیت ادغام: مستقیم روی `main` طبق درخواست صریح کاربر؛ Deploy هنوز توسط cPanel انجام نشده است.
+
+
+### 2026-12-30 — افزودن ابزارهای پایه MCP برای Dolibarr
+- شاخه کاری: `feature/medimo-erp-mcp-tools` (مبتنی بر `main`).
+- فایل‌های تغییرکرده/افزوده‌شده:
+  - `cloudflare/medimo-erp-mcp/src/index.ts`: ابزارهای خواندن اشخاص ثالث، دریافت شخص ثالث، فهرست کاربران و اطلاعات کاربر فعلی؛ ابزارهای ایجاد و ویرایش شخص ثالث فقط برای توکن دارای Scope `mcp:write`.
+  - `cloudflare/medimo-erp-mcp/package.json`: افزودن وابستگی Zod برای اعتبارسنجی ورودی ابزارها.
+  - `cloudflare/medimo-erp-mcp/wrangler.jsonc`: افزودن Service Binding به Worker واسط ERP.
+  - `cloudflare/medimo-erp-api/src/index.js`: پیاده‌سازی allowlist برای خواندن، ایجاد و ویرایش شخص ثالث؛ دسترسی نوشتن فقط با کلید داخلی مشترک، و حفظ دسترسی legacy فقط‌خواندنی.
+  - `cloudflare/medimo-erp-api/wrangler.jsonc` و `README.md`: پیکربندی و مستندات Worker واسط و نام Secretهای لازم.
+- محدوده عمداً محدود است: هیچ عملیات حذف، ادغام اشخاص، تغییر کاربران، فاکتور، پرداخت یا عملیات مالی ارائه نشده است.
+- امنیت: مقادیر Secret در Git قرار نگرفته‌اند. پیش از Deploy باید `INTERNAL_API_KEY` روی Worker واسط و همان مقدار با نام `API_INTERNAL_KEY` روی MCP Worker تنظیم شود.
+- تست‌ها: `node --check` روی فایل `cloudflare/medimo-erp-api/src/index.js` اجرا و موفق شد؛ مسیرهای پایه نیز با مستندات REST API نسخه Dolibarr 24 تطبیق داده شدند. TypeScript typecheck، اجرای Worker، تست end-to-end و تست عملیات واقعی ERP اجرا نشده‌اند.
+- Commitها روی شاخه کاری ثبت شده‌اند؛ Merge و Deploy انجام نشده‌اند.
