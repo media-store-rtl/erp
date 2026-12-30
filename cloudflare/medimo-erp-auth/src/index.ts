@@ -6,7 +6,7 @@ import {
   type AuthRequest,
   type ConsentDescription,
 } from "@cloudflare/workers-oauth-provider";
-import { env, WorkerEntrypoint } from "cloudflare:workers";
+import { WorkerEntrypoint } from "cloudflare:workers";
 
 interface Env {
   ISSUER: string;
@@ -33,8 +33,8 @@ interface GitHubUser {
 const SCOPES = ["mcp:read", "mcp:write", "offline_access"];
 
 const authorizationServer = new OAuthAuthorizationServer<Env>({
-  issuer: env.ISSUER,
-  resources: [env.MCP_SERVER_URL],
+  issuer: "https://medimo-erp-auth.mediastorertl.workers.dev",
+  resources: ["https://medimo-erp-mcp.mediastorertl.workers.dev/mcp"],
   scopesSupported: SCOPES,
   clientIdMetadataDocumentEnabled: true,
   tokenExchangeCallback: async ({ grantType, props, env }) => {
