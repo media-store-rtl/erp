@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "medimo-erp-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "vars": {
+    "ISSUER": "https://medimo-erp-auth.mediastorertl.workers.dev",
+    "MCP_SERVER_URL": "https://medimo-erp-mcp.mediastorertl.workers.dev/mcp",
+    "GITHUB_CLIENT_ID": "Ov23lirnLlsVMj0FunuW"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "b1efdd428b7c4c819891dcee0e3988e3"
+    }
+  ],
+  "observability": { "enabled": true }
+}
