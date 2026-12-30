@@ -20,12 +20,6 @@ interface Env {
   MCP_SERVER_URL: string;
 }
 
-interface McpRequestContext {
-  authInfo?: {
-    scopes?: string[];
-  };
-}
-
 async function callErp(
   endpoint: string,
   method: "GET" | "POST" | "PUT",
@@ -63,7 +57,7 @@ async function callErp(
   };
 }
 
-function createServer(requestContext?: McpRequestContext) {
+function createServer() {
   const server = new McpServer({
     name: "Medimo ERP",
     version: "1.1.0",
@@ -134,47 +128,61 @@ function createServer(requestContext?: McpRequestContext) {
     async () => callErp("users/info", "GET"),
   );
 
-  // Write tools are exposed only to OAuth clients granted the mcp:write scope.
-  if (requestContext?.authInfo?.scopes?.includes("mcp:write")) {
-    server.registerTool(
-      "create_thirdparty",
-      {
-        description: "Create a customer, supplier or prospect in Dolibarr. This creates a real ERP record.",
-        inputSchema: z.object({
-          name: z.string().min(1).max(255),
-          email: z.string().email().optional(),
-          phone: z.string().max(80).optional(),
-          address: z.string().max(255).optional(),
-          zip: z.string().max(25).optional(),
-          town: z.string().max(100).optional(),
-          client: z.number().int().min(0).max(3).optional(),
-          fournisseur: z.number().int().min(0).max(1).optional(),
-        }),
-      },
-      async (input) => callErp("thirdparties", "POST", input),
-    );
+  // Register write tools for discovery, but enforce OAuth scope at invocation time.
+  server.registerTool(
+    "create_thirdparty",
+    {
+      description: "Create a customer, supplier or prospect in Dolibarr. Requires the mcp:write OAuth scope and creates a real ERP record.",
+      inputSchema: z.object({
+        name: z.string().min(1).max(255),
+        email: z.string().email().optional(),
+        phone: z.string().max(80).optional(),
+        address: z.string().max(255).optional(),
+        zip: z.string().max(25).optional(),
+        town: z.string().max(100).optional(),
+        client: z.number().int().min(0).max(3).optional(),
+        fournisseur: z.number().int().min(0).max(1).optional(),
+      }),
+    },
+    async (input, context) => {
+      if (!context.http?.authInfo?.scopes?.includes("mcp:write")) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: "Permission denied: this operation requires the mcp:write OAuth scope." }],
+        };
+      }
+      return callErp("thirdparties", "POST", input);
+    },
+  );
 
-    server.registerTool(
-      "update_thirdparty",
-      {
-        description: "Update selected fields of an existing Dolibarr third party. This changes a real ERP record.",
-        inputSchema: z.object({
-          id: z.number().int().positive(),
-          name: z.string().min(1).max(255).optional(),
-          email: z.string().email().optional(),
-          phone: z.string().max(80).optional(),
-          address: z.string().max(255).optional(),
-          zip: z.string().max(25).optional(),
-          town: z.string().max(100).optional(),
-          client: z.number().int().min(0).max(3).optional(),
-          fournisseur: z.number().int().min(0).max(1).optional(),
-        }).refine((value) => Object.keys(value).some((key) => key !== "id"), {
-          message: "At least one field to update must be provided.",
-        }),
-      },
-      async ({ id, ...changes }) => callErp(`thirdparties/${id}`, "PUT", changes),
-    );
-  }
+  server.registerTool(
+    "update_thirdparty",
+    {
+      description: "Update selected fields of an existing Dolibarr third party. Requires the mcp:write OAuth scope and changes a real ERP record.",
+      inputSchema: z.object({
+        id: z.number().int().positive(),
+        name: z.string().min(1).max(255).optional(),
+        email: z.string().email().optional(),
+        phone: z.string().max(80).optional(),
+        address: z.string().max(255).optional(),
+        zip: z.string().max(25).optional(),
+        town: z.string().max(100).optional(),
+        client: z.number().int().min(0).max(3).optional(),
+        fournisseur: z.number().int().min(0).max(1).optional(),
+      }).refine((value) => Object.keys(value).some((key) => key !== "id"), {
+        message: "At least one field to update must be provided.",
+      }),
+    },
+    async ({ id, ...changes }, context) => {
+      if (!context.http?.authInfo?.scopes?.includes("mcp:write")) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: "Permission denied: this operation requires the mcp:write OAuth scope." }],
+        };
+      }
+      return callErp(`thirdparties/${id}`, "PUT", changes);
+    },
+  );
 
   return server;
 }
