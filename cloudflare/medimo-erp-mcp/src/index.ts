@@ -198,8 +198,11 @@ export default new OAuthResourceServer<Env, AuthProps>({
   validateToken: (workerEnv) => workerEnv.AUTH_SERVER.validateToken,
   handler: {
     fetch(request, workerEnv, ctx) {
-      if (!ctx.auth.scope.includes("mcp:read")) {
-        return insufficientScope(ctx.auth, ["mcp:read"]);
+      if (
+        !ctx.auth.scope.includes("mcp:read") ||
+        !ctx.auth.scope.includes("mcp:write")
+      ) {
+        return insufficientScope(ctx.auth, ["mcp:read", "mcp:write"]);
       }
       return mcpHandler(request, workerEnv, ctx);
     },
