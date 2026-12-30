@@ -133,6 +133,9 @@ function createServer() {
     "create_thirdparty",
     {
       description: "Create a customer, supplier or prospect in Dolibarr. Requires the mcp:write OAuth scope and creates a real ERP record.",
+      _meta: {
+        securitySchemes: [{ type: "oauth2", scopes: ["mcp:write"] }],
+      },
       inputSchema: z.object({
         name: z.string().min(1).max(255),
         email: z.string().email().optional(),
@@ -148,7 +151,12 @@ function createServer() {
       if (!context.http?.authInfo?.scopes?.includes("mcp:write")) {
         return {
           isError: true,
-          content: [{ type: "text", text: "Permission denied: this operation requires the mcp:write OAuth scope." }],
+          content: [{ type: "text", text: "Authorization required: grant the mcp:write permission to create ERP records." }],
+          _meta: {
+            "mcp/www_authenticate": [
+              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", error_description="The mcp:write scope is required to create ERP records."',
+            ],
+          },
         };
       }
       return callErp("thirdparties", "POST", input);
@@ -159,6 +167,9 @@ function createServer() {
     "update_thirdparty",
     {
       description: "Update selected fields of an existing Dolibarr third party. Requires the mcp:write OAuth scope and changes a real ERP record.",
+      _meta: {
+        securitySchemes: [{ type: "oauth2", scopes: ["mcp:write"] }],
+      },
       inputSchema: z.object({
         id: z.number().int().positive(),
         name: z.string().min(1).max(255).optional(),
@@ -177,7 +188,12 @@ function createServer() {
       if (!context.http?.authInfo?.scopes?.includes("mcp:write")) {
         return {
           isError: true,
-          content: [{ type: "text", text: "Permission denied: this operation requires the mcp:write OAuth scope." }],
+          content: [{ type: "text", text: "Authorization required: grant the mcp:write permission to update ERP records." }],
+          _meta: {
+            "mcp/www_authenticate": [
+              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", error_description="The mcp:write scope is required to update ERP records."',
+            ],
+          },
         };
       }
       return callErp(`thirdparties/${id}`, "PUT", changes);
@@ -189,22 +205,6 @@ function createServer() {
 
 const mcpHandler = createMcpHandler(createServer);
 
-function containsWriteToolCall(payload: unknown): boolean {
-  const messages = Array.isArray(payload) ? payload : [payload];
-  return messages.some((message) => {
-    if (!message || typeof message !== "object") return false;
-    const rpc = message as {
-      method?: unknown;
-      params?: { name?: unknown };
-    };
-    return (
-      rpc.method === "tools/call" &&
-      (rpc.params?.name === "create_thirdparty" ||
-        rpc.params?.name === "update_thirdparty")
-    );
-  });
-}
-
 export default new OAuthResourceServer<Env, AuthProps>({
   resourceMetadata: {
     resource: env.MCP_SERVER_URL,
@@ -215,25 +215,10 @@ export default new OAuthResourceServer<Env, AuthProps>({
   requiredScopes: ["mcp:read"],
   validateToken: (workerEnv) => workerEnv.AUTH_SERVER.validateToken,
   handler: {
-    async fetch(request, workerEnv, ctx) {
+    fetch(request, workerEnv, ctx) {
       if (!ctx.auth.scope.includes("mcp:read")) {
         return insufficientScope(ctx.auth, ["mcp:read"]);
       }
-
-      if (request.method === "POST") {
-        try {
-          const payload: unknown = await request.clone().json();
-          if (
-            containsWriteToolCall(payload) &&
-            !ctx.auth.scope.includes("mcp:write")
-          ) {
-            return insufficientScope(ctx.auth, ["mcp:read", "mcp:write"]);
-          }
-        } catch {
-          // Leave malformed or non-JSON requests to the MCP handler.
-        }
-      }
-
       return mcpHandler(request, workerEnv, ctx);
     },
   },
