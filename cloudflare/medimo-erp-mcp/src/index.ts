@@ -189,21 +189,51 @@ function createServer() {
 
 const mcpHandler = createMcpHandler(createServer);
 
+function containsWriteToolCall(payload: unknown): boolean {
+  const messages = Array.isArray(payload) ? payload : [payload];
+  return messages.some((message) => {
+    if (!message || typeof message !== "object") return false;
+    const rpc = message as {
+      method?: unknown;
+      params?: { name?: unknown };
+    };
+    return (
+      rpc.method === "tools/call" &&
+      (rpc.params?.name === "create_thirdparty" ||
+        rpc.params?.name === "update_thirdparty")
+    );
+  });
+}
+
 export default new OAuthResourceServer<Env, AuthProps>({
   resourceMetadata: {
     resource: env.MCP_SERVER_URL,
     authorization_servers: [env.AUTH_SERVER_URL],
   },
-  requiredScopes: ["mcp:read", "mcp:write"],
+  // Only the read scope is needed to discover and use the basic MCP server.
+  // Write operations request the additional scope through an OAuth step-up challenge.
+  requiredScopes: ["mcp:read"],
   validateToken: (workerEnv) => workerEnv.AUTH_SERVER.validateToken,
   handler: {
-    fetch(request, workerEnv, ctx) {
-      if (
-        !ctx.auth.scope.includes("mcp:read") ||
-        !ctx.auth.scope.includes("mcp:write")
-      ) {
-        return insufficientScope(ctx.auth, ["mcp:read", "mcp:write"]);
+    async fetch(request, workerEnv, ctx) {
+      if (!ctx.auth.scope.includes("mcp:read")) {
+        return insufficientScope(ctx.auth, ["mcp:read"]);
       }
+
+      if (request.method === "POST") {
+        try {
+          const payload: unknown = await request.clone().json();
+          if (
+            containsWriteToolCall(payload) &&
+            !ctx.auth.scope.includes("mcp:write")
+          ) {
+            return insufficientScope(ctx.auth, ["mcp:read", "mcp:write"]);
+          }
+        } catch {
+          // Leave malformed or non-JSON requests to the MCP handler.
+        }
+      }
+
       return mcpHandler(request, workerEnv, ctx);
     },
   },
