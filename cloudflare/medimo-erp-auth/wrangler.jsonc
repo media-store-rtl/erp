@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "medimo-erp-auth",
+  "name": "erp",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-30",
   "compatibility_flags": ["global_fetch_strictly_public"],
   "vars": {
-    "ISSUER": "https://medimo-erp-auth.mediastorertl.workers.dev",
+    "ISSUER": "https://erp.mediastorertl.workers.dev",
     "MCP_SERVER_URL": "https://medimo-erp-mcp.mediastorertl.workers.dev/mcp",
     "GITHUB_CLIENT_ID": "Ov23lirnLlsVMj0FunuW"
   },
