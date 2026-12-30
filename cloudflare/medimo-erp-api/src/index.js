@@ -7,9 +7,9 @@ const LEGACY_READ_ENDPOINTS = new Set([
 ]);
 
 function resolveRoute(pathname) {
-  const path = pathname.replace(/^\\/+|\\/+$/g, "");
+  const path = pathname.replace(/^\/+|\/+$/g, "");
   if (LEGACY_READ_ENDPOINTS.has(path)) return { endpoint: path, id: null };
-  const match = path.match(/^(thirdparties)\\/(\\d+)$/);
+  const match = path.match(/^(thirdparties)\/(\d+)$/);
   if (match) return { endpoint: match[1], id: match[2] };
   return null;
 }
