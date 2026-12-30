@@ -186,7 +186,7 @@ export default new OAuthResourceServer<Env, AuthProps>({
     resource: env.MCP_SERVER_URL,
     authorization_servers: [env.AUTH_SERVER_URL],
   },
-  requiredScopes: ["mcp:read"],
+  requiredScopes: ["mcp:read", "mcp:write"],
   validateToken: (workerEnv) => workerEnv.AUTH_SERVER.validateToken,
   handler: {
     fetch(request, workerEnv, ctx) {
