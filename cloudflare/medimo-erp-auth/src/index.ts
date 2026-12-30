@@ -38,7 +38,7 @@ function createAuthorizationServer(env: Env): OAuthAuthorizationServer<Env> {
     resources: [env.MCP_SERVER_URL],
     scopesSupported: SCOPES,
     clientIdMetadataDocumentEnabled: true,
-    tokenExchangeCallback: async ({ grantType, props, env }) => {
+  tokenExchangeCallback: async ({ grantType, props, env }) => {
     if (grantType !== "refresh_token") return;
 
     const refreshToken = props.githubRefreshToken;
@@ -94,7 +94,7 @@ function createAuthorizationServer(env: Env): OAuthAuthorizationServer<Env> {
       accessTokenTTL: result.expires_in,
       refreshTokenIdleTTL: result.refresh_token_expires_in,
     };
-    },
+  },
   });
 }
 
