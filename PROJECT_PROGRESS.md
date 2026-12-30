@@ -212,5 +212,5 @@ CSS فعلی رنگ‌های پایه آبی، سفید و فیروزه‌ای،
   - `cloudflare/medimo-erp-api/wrangler.jsonc` و `README.md`: پیکربندی و مستندات Worker واسط و نام Secretهای لازم.
 - محدوده عمداً محدود است: هیچ عملیات حذف، ادغام اشخاص، تغییر کاربران، فاکتور، پرداخت یا عملیات مالی ارائه نشده است.
 - امنیت: مقادیر Secret در Git قرار نگرفته‌اند. پیش از Deploy باید `INTERNAL_API_KEY` روی Worker واسط و همان مقدار با نام `API_INTERNAL_KEY` روی MCP Worker تنظیم شود.
-- تست‌ها: بررسی ایستای سورس و تطبیق مسیرهای پایه با مستندات REST API نسخه Dolibarr 24 انجام شد. تست نحوی/TypeScript، اجرای Worker، تست end-to-end و تست عملیات واقعی ERP در این مرحله اجرا نشده‌اند.
+- تست‌ها: `node --check` روی فایل `cloudflare/medimo-erp-api/src/index.js` اجرا و موفق شد؛ مسیرهای پایه نیز با مستندات REST API نسخه Dolibarr 24 تطبیق داده شدند. TypeScript typecheck، اجرای Worker، تست end-to-end و تست عملیات واقعی ERP اجرا نشده‌اند.
 - Commitها روی شاخه کاری ثبت شده‌اند؛ Merge و Deploy انجام نشده‌اند.
