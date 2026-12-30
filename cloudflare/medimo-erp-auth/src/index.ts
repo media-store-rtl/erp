@@ -33,8 +33,8 @@ interface GitHubUser {
 const SCOPES = ["mcp:read", "mcp:write", "offline_access"];
 
 const authorizationServer = new OAuthAuthorizationServer<Env>({
-  issuer: "https://medimo-erp-auth.mediastorertl.workers.dev",
-  resources: ["https://medimo-erp-mcp.mediastorertl.workers.dev/mcp"],
+  issuer: env.ISSUER,
+  resources: [env.MCP_SERVER_URL],
   scopesSupported: SCOPES,
   clientIdMetadataDocumentEnabled: true,
   tokenExchangeCallback: async ({ grantType, props, env }) => {
