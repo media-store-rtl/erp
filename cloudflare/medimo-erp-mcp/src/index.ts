@@ -154,7 +154,7 @@ function createServer() {
           content: [{ type: "text", text: "Authorization required: grant the mcp:write permission to create ERP records." }],
           _meta: {
             "mcp/www_authenticate": [
-              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", error_description="The mcp:write scope is required to create ERP records."',
+              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", scope="mcp:read mcp:write", error_description="The mcp:write scope is required to create ERP records."',
             ],
           },
         };
@@ -191,7 +191,7 @@ function createServer() {
           content: [{ type: "text", text: "Authorization required: grant the mcp:write permission to update ERP records." }],
           _meta: {
             "mcp/www_authenticate": [
-              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", error_description="The mcp:write scope is required to update ERP records."',
+              'Bearer resource_metadata="https://medimo-erp-mcp.mediastorertl.workers.dev/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", scope="mcp:read mcp:write", error_description="The mcp:write scope is required to update ERP records."',
             ],
           },
         };
