@@ -692,3 +692,79 @@ label { color: #52657b; }
     background: #edf5f8;
     border-color: #d7e6ec;
 }
+
+
+/* -------------------------------------------------------------------------
+   Persian typography and final visual polish.
+   Self-hosted Vazirmatn UI (SIL Open Font License 1.1).
+   ------------------------------------------------------------------------- */
+@font-face {
+    font-family: "Vazirmatn UI";
+    src: url("../fonts/Vazirmatn-UI-FD-NL-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+html,
+body,
+body:not(.bodylogin),
+body.bodylogin,
+button,
+input,
+select,
+textarea,
+select option,
+.menu_titre,
+.menu_contenu a.vsmenu,
+.titre,
+.titreinline,
+.titleforhome,
+table.liste,
+table.border,
+table.noborder,
+.dropdown-menu,
+.select2-container,
+.ui-menu {
+    font-family: "Vazirmatn UI", Tahoma, "Segoe UI", Arial, sans-serif !important;
+}
+
+body:not(.bodylogin) {
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+body.bodylogin .butActionLogin {
+    font-family: "Vazirmatn UI", Tahoma, sans-serif !important;
+}
+
+input,
+select,
+textarea,
+button {
+    line-height: 1.6;
+}
+
+.menu_contenu a.vsmenu {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+table.liste thead th,
+table.liste tbody td {
+    line-height: 1.75;
+}
+
+div.tabBar,
+div.box,
+div.info-box,
+#boxhalfleft > .box,
+#boxhalfright > .box {
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    body:not(.bodylogin) {
+        font-size: 13px;
+    }
+}
