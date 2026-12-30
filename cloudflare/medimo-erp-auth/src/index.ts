@@ -32,11 +32,12 @@ interface GitHubUser {
 
 const SCOPES = ["mcp:read", "mcp:write", "offline_access"];
 
-const authorizationServer = new OAuthAuthorizationServer<Env>({
-  issuer: env.ISSUER,
-  resources: [env.MCP_SERVER_URL],
-  scopesSupported: SCOPES,
-  clientIdMetadataDocumentEnabled: true,
+function createAuthorizationServer(env: Env): OAuthAuthorizationServer<Env> {
+  return new OAuthAuthorizationServer<Env>({
+    issuer: env.ISSUER,
+    resources: [env.MCP_SERVER_URL],
+    scopesSupported: SCOPES,
+    clientIdMetadataDocumentEnabled: true,
   tokenExchangeCallback: async ({ grantType, props, env }) => {
     if (grantType !== "refresh_token") return;
 
@@ -94,7 +95,8 @@ const authorizationServer = new OAuthAuthorizationServer<Env>({
       refreshTokenIdleTTL: result.refresh_token_expires_in,
     };
   },
-});
+  });
+}
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => "&#" + char.charCodeAt(0) + ";");
@@ -163,7 +165,7 @@ async function createCodeChallenge(verifier: string): Promise<string> {
 }
 
 async function authorize(request: Request, env: Env): Promise<Response> {
-  const oauth = authorizationServer.getOAuthApi(env);
+  const oauth = createAuthorizationServer(env).getOAuthApi(env);
 
   if (request.method === "GET") {
     const authRequest: AuthRequest = await oauth.parseAuthRequest(request);
@@ -218,7 +220,7 @@ async function authorize(request: Request, env: Env): Promise<Response> {
 }
 
 async function callback(request: Request, env: Env): Promise<Response> {
-  const oauth = authorizationServer.getOAuthApi(env);
+  const oauth = createAuthorizationServer(env).getOAuthApi(env);
   const { request: original, data, headers } =
     await oauth.finishUpstream<{ verifier: string }>(request);
 
@@ -313,7 +315,7 @@ export default class AuthServer extends WorkerEntrypoint<Env> {
     try {
       if (pathname === "/authorize") return await authorize(request, this.env);
       if (pathname === "/callback") return await callback(request, this.env);
-      return authorizationServer.fetch(request, this.env, this.ctx);
+      return createAuthorizationServer(this.env).fetch(request, this.env, this.ctx);
     } catch (error) {
       if (error instanceof AuthorizationError) {
         if (error.redirectTo) return Response.redirect(error.redirectTo, 302);
@@ -327,6 +329,6 @@ export default class AuthServer extends WorkerEntrypoint<Env> {
   }
 
   validateToken(resource: string, token: string) {
-    return authorizationServer.validateToken(resource, token, this.env);
+    return createAuthorizationServer(this.env).validateToken(resource, token, this.env);
   }
 }
