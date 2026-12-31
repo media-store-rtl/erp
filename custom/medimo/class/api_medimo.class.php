@@ -196,6 +196,246 @@ class MedimoApi extends DolibarrApi
     }
 
     /**
+     * Check access to the chart of accounts.
+     *
+     * @return void
+     * @throws RestException
+     */
+    private function checkChartReadAccess()
+    {
+        if (!isModEnabled('accounting')) {
+            throw new RestException(503, 'Accounting module is disabled');
+        }
+        if (!DolibarrApiAccess::$user->hasRight('accounting', 'chartofaccount')) {
+            throw new RestException(403, 'No permission to read the chart of accounts');
+        }
+    }
+
+    /**
+     * Get the active chart version configured in Dolibarr.
+     *
+     * @return string
+     * @throws RestException
+     */
+    private function getCurrentChartVersion()
+    {
+        $chartId = getDolGlobalInt('CHARTOFACCOUNTS');
+        if ($chartId <= 0) {
+            throw new RestException(400, 'No active chart of accounts is configured');
+        }
+
+        $sql = "SELECT pcg_version, active FROM ".$this->db->prefix()."accounting_system";
+        $sql .= " WHERE rowid = ".((int) $chartId);
+        $resql = $this->db->query($sql);
+        if (!$resql) {
+            throw new RestException(500, $this->db->lasterror());
+        }
+
+        $obj = $this->db->fetch_object($resql);
+        $this->db->free($resql);
+        if (!$obj || (int) $obj->active !== 1 || trim((string) $obj->pcg_version) === '') {
+            throw new RestException(400, 'The configured chart of accounts is not active');
+        }
+
+        return (string) $obj->pcg_version;
+    }
+
+    /**
+     * List accounts in the currently selected chart of accounts.
+     *
+     * @param int $limit Maximum rows (1-200)
+     * @param int $page Page number, starting at 0
+     *
+     * @url GET /accounts
+     *
+     * @return array
+     * @throws RestException
+     */
+    public function getAccounts($limit = 200, $page = 0)
+    {
+        global $conf;
+
+        $this->checkChartReadAccess();
+        $chartVersion = $this->getCurrentChartVersion();
+        $limit = max(1, min(200, (int) $limit));
+        $page = max(0, (int) $page);
+        $offset = $page * $limit;
+
+        $sql = "SELECT COUNT(*) as total FROM ".$this->db->prefix()."accounting_account";
+        $sql .= " WHERE entity = ".((int) $conf->entity);
+        $sql .= " AND fk_pcg_version = '".$this->db->escape($chartVersion)."'";
+        $resql = $this->db->query($sql);
+        if (!$resql) {
+            throw new RestException(500, $this->db->lasterror());
+        }
+        $countObj = $this->db->fetch_object($resql);
+        $total = $countObj ? (int) $countObj->total : 0;
+        $this->db->free($resql);
+
+        $sql = "SELECT a.rowid, a.account_number, a.account_parent, a.label, a.labelshort,";
+        $sql .= " a.pcg_type, a.active, a.reconcilable, p.account_number as parent_account_number";
+        $sql .= " FROM ".$this->db->prefix()."accounting_account as a";
+        $sql .= " LEFT JOIN ".$this->db->prefix()."accounting_account as p";
+        $sql .= " ON p.rowid = a.account_parent AND p.entity = a.entity";
+        $sql .= " WHERE a.entity = ".((int) $conf->entity);
+        $sql .= " AND a.fk_pcg_version = '".$this->db->escape($chartVersion)."'";
+        $sql .= " ORDER BY a.account_number ASC";
+        $sql .= $this->db->plimit($limit, $offset);
+
+        $resql = $this->db->query($sql);
+        if (!$resql) {
+            throw new RestException(500, $this->db->lasterror());
+        }
+
+        $accounts = array();
+        while ($obj = $this->db->fetch_object($resql)) {
+            $accounts[] = array(
+                'id' => (int) $obj->rowid,
+                'account_number' => (string) $obj->account_number,
+                'account_parent' => (int) $obj->account_parent,
+                'parent_account_number' => $obj->parent_account_number,
+                'label' => $obj->label,
+                'labelshort' => $obj->labelshort,
+                'pcg_type' => $obj->pcg_type,
+                'active' => (int) $obj->active,
+                'reconcilable' => (int) $obj->reconcilable
+            );
+        }
+        $this->db->free($resql);
+
+        return array(
+            'total' => $total,
+            'limit' => $limit,
+            'page' => $page,
+            'accounts' => $accounts
+        );
+    }
+
+    /**
+     * Create one account in the currently selected chart of accounts.
+     *
+     * @param array $request_data Account data
+     *
+     * @url POST /accounts
+     *
+     * @return array
+     * @throws RestException
+     */
+    public function createAccount($request_data)
+    {
+        global $conf;
+
+        $this->checkChartReadAccess();
+        if (is_object($request_data)) {
+            $request_data = get_object_vars($request_data);
+        }
+        if (!is_array($request_data)) {
+            throw new RestException(400, 'Request body must be an account object');
+        }
+
+        $accountNumber = isset($request_data['account_number']) ? trim((string) $request_data['account_number']) : '';
+        $label = isset($request_data['label']) ? trim((string) $request_data['label']) : '';
+        $labelShort = isset($request_data['labelshort']) ? trim((string) $request_data['labelshort']) : '';
+
+        if ($accountNumber === '' || dol_strlen($accountNumber) > 32 || !preg_match('/^[A-Za-z0-9._-]+$/', $accountNumber)) {
+            throw new RestException(400, 'account_number is required and must contain only letters, numbers, dot, underscore or hyphen (max 32 characters)');
+        }
+        if ($label === '' || dol_strlen($label) > 255 || dol_strlen($labelShort) > 255) {
+            throw new RestException(400, 'label is required (max 255 characters); labelshort must not exceed 255 characters');
+        }
+
+        $chartVersion = $this->getCurrentChartVersion();
+        $existing = new AccountingAccount($this->db);
+        $found = $existing->fetch(0, $accountNumber, true);
+        if ($found > 0) {
+            throw new RestException(409, 'Accounting account already exists: '.$accountNumber);
+        }
+        if ($found < 0) {
+            throw new RestException(500, $existing->errorsToString());
+        }
+
+        $parentId = 0;
+        $parentNumber = isset($request_data['account_parent']) ? trim((string) $request_data['account_parent']) : '';
+        if ($parentNumber !== '' && $parentNumber !== '0') {
+            $parent = new AccountingAccount($this->db);
+            $parentResult = $parent->fetch(0, $parentNumber, true);
+            if ($parentResult <= 0) {
+                throw new RestException(400, 'Parent account not found in the active chart: '.$parentNumber);
+            }
+            $parentId = (int) $parent->id;
+        }
+
+        $account = new AccountingAccount($this->db);
+        $account->fk_pcg_version = $chartVersion;
+        $account->pcg_type = isset($request_data['pcg_type']) ? trim((string) $request_data['pcg_type']) : 'XXXXXX';
+        if ($account->pcg_type === '') {
+            $account->pcg_type = 'XXXXXX';
+        }
+        if (dol_strlen($account->pcg_type) > 60) {
+            throw new RestException(400, 'pcg_type must not exceed 60 characters');
+        }
+        $account->account_number = $accountNumber;
+        $account->account_parent = $parentId;
+        $account->label = $label;
+        $account->labelshort = $labelShort;
+        $account->account_category = isset($request_data['account_category']) ? (int) $request_data['account_category'] : 0;
+        $account->active = isset($request_data['active']) ? (int) ((bool) $request_data['active']) : 1;
+        $account->reconcilable = isset($request_data['reconcilable']) ? (int) ((bool) $request_data['reconcilable']) : 0;
+
+        $created = $account->create(DolibarrApiAccess::$user);
+        if ($created <= 0) {
+            throw new RestException(500, $account->errorsToString());
+        }
+
+        return array(
+            'id' => (int) $account->id,
+            'account_number' => $accountNumber,
+            'label' => $label,
+            'account_parent' => $parentId,
+            'active' => (int) $account->active,
+            'reconcilable' => (int) $account->reconcilable
+        );
+    }
+
+    /**
+     * List active accounting journals for the current entity.
+     *
+     * @url GET /journals
+     *
+     * @return array
+     * @throws RestException
+     */
+    public function getJournals()
+    {
+        global $conf;
+
+        $this->checkChartReadAccess();
+        $sql = "SELECT rowid, code, label, nature, active";
+        $sql .= " FROM ".$this->db->prefix()."accounting_journal";
+        $sql .= " WHERE entity = ".((int) $conf->entity)." AND active = 1";
+        $sql .= " ORDER BY code ASC";
+
+        $resql = $this->db->query($sql);
+        if (!$resql) {
+            throw new RestException(500, $this->db->lasterror());
+        }
+
+        $journals = array();
+        while ($obj = $this->db->fetch_object($resql)) {
+            $journals[] = array(
+                'id' => (int) $obj->rowid,
+                'code' => $obj->code,
+                'label' => $obj->label,
+                'nature' => (int) $obj->nature,
+                'active' => (int) $obj->active
+            );
+        }
+        $this->db->free($resql);
+
+        return array('journals' => $journals);
+    }
+
+    /**
      * List ledger entries.
      *
      * @param string $date_from Start date YYYY-MM-DD
