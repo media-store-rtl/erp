@@ -349,17 +349,41 @@ class MedimoApi extends DolibarrApi
 
         $this->db->begin();
         try {
-            $sql = 'SELECT COALESCE(MAX(piece_num), 0) + 1 AS next_piece FROM '.$this->db->prefix().'accounting_bookkeeping';
-            $sql .= ' WHERE entity = '.((int) $conf->entity);
-            $resql = $this->db->query($sql);
-            if (!$resql) {
-                throw new RestException(500, 'Unable to allocate document number: '.$this->db->lasterror());
-            }
-            $row = $this->db->fetch_object($resql);
-            $pieceNum = (int) $row->next_piece;
-            $docNumber = 'MAPI-'.$pieceNum;
-            $lineIds = array();
+            // Follow Dolibarr's native manual-entry workflow: stage the document
+            // in the temporary ledger, then validate/transfer it atomically.
+            $header = new BookKeeping($this->db);
+            $header->doc_date = $docDate;
+            $header->doc_type = 'manual';
+            $header->doc_ref = $docRef;
+            $header->fk_doc = 0;
+            $header->fk_docdet = 0;
+            $header->label_compte = '';
+            $header->label_operation = $operationLabel;
+            $header->debit = 0;
+            $header->credit = 0;
+            $header->montant = 0;
+            $header->amount = 0;
+            $header->code_journal = $journal->code;
+            $header->journal_label = $journal->label;
+            $header->piece_num = $this->bookkeeping->getNextNumMvt('_tmp');
+            $header->entity = $conf->entity;
 
+            if ((int) $header->piece_num <= 0) {
+                throw new RestException(500, 'Unable to allocate a temporary document number');
+            }
+
+            $docNumber = $header->getNextNumRef();
+            if (!is_string($docNumber) || $docNumber === '' || dol_strlen($docNumber) > 30) {
+                throw new RestException(500, 'Unable to generate a valid accounting document reference');
+            }
+            $header->ref = $docNumber;
+
+            $createdHeader = $header->createStd(DolibarrApiAccess::$user, 0, '_tmp');
+            if ($createdHeader < 0) {
+                throw new RestException(500, $header->errorsToString());
+            }
+
+            $tempPieceNum = (int) $header->piece_num;
             foreach ($lines as $lineData) {
                 $line = new BookKeeping($this->db);
                 $line->doc_date = $docDate;
@@ -375,18 +399,37 @@ class MedimoApi extends DolibarrApi
                 $line->debit = $lineData['debit'];
                 $line->credit = $lineData['credit'];
                 $line->montant = $lineData['debit'] > 0 ? $lineData['debit'] : $lineData['credit'];
+                $line->amount = $line->montant;
                 $line->sens = $lineData['debit'] > 0 ? 'D' : 'C';
                 $line->code_journal = $journal->code;
                 $line->journal_label = $journal->label;
-                $line->piece_num = $pieceNum;
+                $line->piece_num = $tempPieceNum;
                 $line->ref = $docNumber;
                 $line->entity = $conf->entity;
 
-                $created = $line->createStd(DolibarrApiAccess::$user);
+                $created = $line->createStd(DolibarrApiAccess::$user, 0, '_tmp');
                 if ($created < 0) {
                     throw new RestException(500, $line->errorsToString());
                 }
-                $lineIds[] = (int) $created;
+            }
+
+            $transferred = $this->bookkeeping->transformTransaction(0, $tempPieceNum);
+            if ($transferred < 0) {
+                throw new RestException(500, $this->bookkeeping->errorsToString());
+            }
+
+            $pieceNum = (int) $this->bookkeeping->piece_num;
+            $count = $this->bookkeeping->fetchAll('ASC', 't.rowid', 0, 0, array('t.piece_num' => $pieceNum));
+            if ($count < 0) {
+                throw new RestException(500, $this->bookkeeping->errorsToString());
+            }
+
+            $lineIds = array();
+            foreach ($this->bookkeeping->lines as $createdLine) {
+                $lineIds[] = (int) $createdLine->id;
+            }
+            if (count($lineIds) !== count($lines)) {
+                throw new RestException(500, 'Transferred document line count does not match the request');
             }
 
             $this->db->commit();
