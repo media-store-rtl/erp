@@ -768,3 +768,145 @@ div.info-box,
         font-size: 13px;
     }
 }
+
+
+/* MedimoUI refinement — visual-only finishing layer. */
+:root {
+    --mm-page: #f2f6fa;
+    --mm-surface-soft: #f7fafc;
+    --mm-ink: #172b45;
+    --mm-muted: #718096;
+    --mm-line: #e1e9f0;
+    --mm-primary: #176b87;
+    --mm-primary-hover: #10566f;
+    --mm-accent: #19a58f;
+    --mm-radius: 14px;
+    --mm-shadow: 0 3px 14px rgba(21, 47, 73, .055);
+    --mm-shadow-raised: 0 10px 26px rgba(21, 47, 73, .10);
+}
+
+/* Subtle depth and a restrained teal signature for native navigation. */
+#id-top, #id-top .tmenu, .tmenu, .topmenu, header.navbar {
+    border-bottom: 2px solid #e5f1f3;
+    box-shadow: 0 3px 14px rgba(21, 47, 73, .055);
+}
+#id-top a, .tmenu a, .topmenu a {
+    transition: color .16s ease, background-color .16s ease;
+}
+#id-top a:hover, .tmenu a:hover, .topmenu a:hover,
+#id-top a:focus, .tmenu a:focus, .topmenu a:focus {
+    color: var(--mm-primary);
+}
+#id-left, #id-right {
+    border-color: #e4ebf1;
+}
+.menu_titre {
+    color: #8795a6;
+    letter-spacing: .1px;
+}
+.menu_contenu a.vsmenu {
+    margin: 2px 0;
+    transition: color .16s ease, background-color .16s ease;
+}
+.menu_contenu a.vsmenu:hover,
+.menu_contenu a.vsmenu:focus {
+    background: #eff7f8;
+}
+.menu_contenu a.vsmenu[class*="here"],
+.menu_contenu a.vsmenu.selected {
+    color: #105c73;
+    background: #e8f4f5;
+    box-shadow: inset -3px 0 0 var(--mm-accent);
+}
+
+/* Clearer page title and softer content surfaces. */
+.titleforhome {
+    background: linear-gradient(115deg, #ffffff 0%, #f2f9fa 100%) !important;
+    border-color: #e0ebef !important;
+    border-right-color: var(--mm-accent) !important;
+    box-shadow: 0 5px 18px rgba(21, 47, 73, .055) !important;
+}
+div.tabBar, div.box, div.info-box,
+#boxhalfleft > .box, #boxhalfright > .box {
+    border-color: var(--mm-line);
+    border-radius: 14px;
+    box-shadow: var(--mm-shadow);
+}
+div.tabBar {
+    padding: 18px;
+}
+div.titre, .titre, h1, h2, h3 {
+    letter-spacing: -.2px;
+}
+
+/* More refined dashboard tiles without changing their native structure. */
+.opened-dash-board-wrap .info-box {
+    border-color: #e2ebf1 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 15px rgba(21, 47, 73, .055) !important;
+}
+.opened-dash-board-wrap .info-box:hover {
+    box-shadow: 0 11px 25px rgba(21, 47, 73, .105) !important;
+}
+.opened-dash-board-wrap .info-box-icon {
+    color: #13758a !important;
+    background: linear-gradient(145deg, #eaf5f6, #f2f8fa) !important;
+}
+.opened-dash-board-wrap .info-box-title {
+    color: #203b55 !important;
+}
+.opened-dash-board-wrap .info-box-line {
+    border-top-color: #edf2f6;
+}
+
+/* Crisp tables and consistent form controls. */
+.div-table-responsive {
+    border-color: #e1e9f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(21, 47, 73, .035);
+}
+table.liste thead th, table.liste tr.liste_titre td {
+    color: #425a70;
+    background: #f1f6f9;
+}
+table.liste tbody tr:nth-child(even) td {
+    background-color: #fcfdfe;
+}
+input[type="text"], input[type="password"], input[type="email"],
+input[type="number"], input[type="search"], input[type="tel"],
+select, textarea,
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    border-color: #d7e1e9;
+    border-radius: 9px;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #65a9b7;
+}
+label, td.titlefield, td.tdtop, td.titlefieldcreate {
+    color: #4e6378;
+}
+
+/* Buttons retain their original actions and only receive visual polish. */
+.butAction, .butActionNew, input[type="submit"].button {
+    background: linear-gradient(135deg, #176b87, #167c88);
+    border-color: #176b87;
+    border-radius: 9px;
+}
+.butAction:hover, .butActionNew:hover, input[type="submit"].button:hover {
+    background: #10566f;
+    border-color: #10566f;
+}
+button, input[type="submit"], input[type="button"], .button {
+    border-radius: 9px;
+}
+
+@media (max-width: 600px) {
+    div.tabBar {
+        padding: 11px;
+        border-radius: 11px;
+    }
+    .titleforhome {
+        border-radius: 11px !important;
+    }
+}
