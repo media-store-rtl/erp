@@ -222,7 +222,7 @@ class MedimoApi extends DolibarrApi
             $filter['t.doc_date>='] = $this->parseDate($date_from);
         }
         if ($date_to !== '') {
-            $filter['t.doc_date<='] = $this->parseDate($date_to);
+            $filter['t.doc_date<='] = dol_get_last_hour($this->parseDate($date_to));
         }
         if ($journal !== '') {
             $filter['t.code_journal'] = $journal;
